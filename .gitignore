@@ -53,3 +53,13 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Project executable
+/tree
+
+# macOS
+.DS_Store
+
+# Lab documents
+*.zip
+*.pdf
