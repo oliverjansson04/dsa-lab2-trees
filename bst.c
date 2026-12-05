@@ -8,6 +8,8 @@
 // local function prototypes
 //-----------------------------------------------------------------------------
 static void _preorder(BST T, int* pos, int* a);
+static void _inorder(BST T, int* pos, int* a);
+static int max(int a, int b);
 //-----------------------------------------------------------------------------
 // public functions, exported through bst.h
 //-----------------------------------------------------------------------------
@@ -55,7 +57,8 @@ void preorder(BST T, int* a)
 //-----------------------------------------------------------------------------
 void inorder(BST T, int* a)
 {
-	// TODO
+	int pos = 0;
+	_inorder(T, &pos, a);
 }
 //-----------------------------------------------------------------------------
 // postorder: puts the BST T values into array a in postorder
@@ -85,16 +88,37 @@ void bfs(BST T, int* a, int max)
 //-----------------------------------------------------------------------------
 bool is_member(BST T, int val)
 {
-	// TODO
-	return 	false;
+	if(T == NULL)
+	{
+		return false;
+	}
+	if(val == T->val)
+	{
+		return true;
+	}
+	else if(val < T->val)
+	{
+		return is_member(get_LC(T), val);
+	}
+	else
+	{
+		return is_member(get_RC(T), val);
+	}
 }
 //-----------------------------------------------------------------------------
 // height: returns height of BST T
 //-----------------------------------------------------------------------------
 int height(BST T)
 {
-	// TODO
-	return 0;
+	if(T == NULL)
+	{
+		return 0;
+	}
+	int leftHeight = height(get_LC(T));
+	int rightHeight = height(get_RC(T));
+
+	return 1 + max(leftHeight, rightHeight);
+
 }
 //-----------------------------------------------------------------------------
 // size: returns size of BST T
@@ -119,4 +143,24 @@ static void _preorder(BST T, int* pos, int* a)
 		_preorder(get_LC(T), pos, a);
 		_preorder(get_RC(T), pos, a);
 	}
+}
+static void _inorder(BST T, int* pos, int* a)
+{
+	if(T)
+	{
+		_inorder(get_LC(T), pos, a);
+		a[(*pos)++] = get_val(T);
+		_inorder(get_RC(T), pos, a);
+
+	}
+}
+
+static int max(int a, int b)
+{
+	if(a>b)
+	{
+		return a;
+	}
+	else
+		return b;
 }
